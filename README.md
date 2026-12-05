@@ -10,7 +10,7 @@ Laravel. The API, the aggregates and the period labels follow that package; cred
 Lars Klopstra, and its contributors. This crate is a new implementation, not affiliated with Flowframe. The original MIT
 copyright notice is kept in [NOTICE](NOTICE).
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x) is pre-1.0 and its API may change. All framework code lives in
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x and 0.2.x) is pre-1.0 and its API may change. All framework code lives in
 > the `integration` module behind the `laravel` feature, so a framework change only touches that layer. Periods, labels
 > and merging do not depend on the framework or on a database.
 
