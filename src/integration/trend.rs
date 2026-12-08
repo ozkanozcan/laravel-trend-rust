@@ -1,5 +1,5 @@
-use ::laravel::db::sqlx::AssertSqlSafe;
-use ::laravel::db::{self, AnyRow, Builder, FromRow, Value, col};
+use ::laravel::db::AssertSqlSafe;
+use ::laravel::db::{self, Builder, FromRow, Value, col};
 use ::laravel::model::Model;
 use ::laravel::numeric::Decimal;
 use jiff::Timestamp;
@@ -304,7 +304,7 @@ struct Row {
 }
 
 impl FromRow for Row {
-    fn from_row(row: &AnyRow) -> ::laravel::Result<Self> {
+    fn from_row(row: &db::Row) -> ::laravel::Result<Self> {
         let date = row.try_get::<String>(0_usize)?;
         // Counts and sums arrive as integers or decimals, averages sometimes as floats, depending on the driver.
         let aggregate = match row.try_get::<Option<Decimal>>(1_usize) {
